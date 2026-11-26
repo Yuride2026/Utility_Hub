@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UtilityHub — Ferramentas gratuitas online</title>
+  <meta name="description" content="Calculadoras, ferramentas de texto, conversores de cores, geradores e utilidades gratuitas em um só lugar.">
+  <meta name="theme-color" content="#101014">
+  <meta property="og:site_name" content="UtilityHub">
+  <meta property="og:title" content="UtilityHub — Ferramentas gratuitas online">
+  <meta property="og:description" content="Resolva tarefas do dia a dia com ferramentas simples, rápidas e gratuitas.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="UtilityHub — início">
+        <span class="brand-mark" aria-hidden="true"><span>U</span></span>
+        <span>Utility<span>Hub</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#tools" data-i18n="navTools">Ferramentas</a>
+        <a href="#about" data-i18n="navAbout">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <button class="language-button" id="languageToggle" type="button" aria-label="Mudar para inglês">
+          <span class="globe" aria-hidden="true">◎</span>
+          <span id="languageLabel">EN</span>
+        </button>
+        <button class="sound-button" id="soundToggle" type="button" aria-pressed="false" aria-label="Ativar sons" title="Ativar sons">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>
+          <span class="sound-label" id="soundLabel">Som desligado</span>
+        </button>
+        <button class="menu-button" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel">
+        <a href="#tools" data-i18n="navTools">Ferramentas</a>
+        <a href="#about" data-i18n="navAbout">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <h1 data-i18n="heroTitle">Tudo o que você precisa, em um só lugar.</h1>
+        <p data-i18n="heroSubtitle">Ferramentas rápidas e práticas para simplificar suas tarefas do dia a dia.</p>
+        <div class="search-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+          <label class="sr-only" for="toolSearch" data-i18n="searchLabel">Buscar ferramentas</label>
+          <input id="toolSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Buscar ferramentas...">
+          <kbd>/</kbd>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-glow"></div>
+        <div class="hero-art-tile">
+          <svg viewBox="0 0 180 180" fill="none">
+            <rect x="28" y="20" width="124" height="140" rx="24" fill="#17151F" stroke="#B49CFF" stroke-width="2"/>
+            <rect x="46" y="39" width="88" height="34" rx="10" fill="#30254E"/>
+            <path d="M58 56h34" stroke="#C9B9FF" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="118" cy="56" r="5" fill="#9875FF"/>
+            <rect x="46" y="88" width="24" height="24" rx="8" fill="#9875FF"/>
+            <rect x="78" y="88" width="24" height="24" rx="8" fill="#30254E"/>
+            <rect x="110" y="88" width="24" height="24" rx="8" fill="#30254E"/>
+            <rect x="46" y="120" width="24" height="24" rx="8" fill="#30254E"/>
+            <rect x="78" y="120" width="24" height="24" rx="8" fill="#30254E"/>
+            <rect x="110" y="120" width="24" height="24" rx="8" fill="#9875FF"/>
+          </svg>
+        </div>
+        <span class="art-chip art-chip-percent">%</span>
+        <span class="art-chip art-chip-text">Aa</span>
+        <span class="art-chip art-chip-color"></span>
+        <span class="art-spark">✦</span>
+      </div>
+    </section>
+
+    <aside class="ad-reserve" aria-label="Espaço reservado para anúncio">
+      <span data-i18n="adLabel">Espaço para anúncio</span>
+    </aside>
+
+    <section class="content-section" id="tools">
+      <div class="section-heading">
+        <div>
+          <h2 id="toolsHeading" data-i18n="allToolsTitle">Todas as ferramentas</h2>
+        </div>
+        <button class="text-button" id="clearSearch" type="button" hidden>
+          <span data-i18n="clearSearch">Limpar busca</span>
+        </button>
+      </div>
+      <div class="tools-grid" id="toolsGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3 data-i18n="emptyTitle">Nenhuma ferramenta encontrada</h3>
+        <p data-i18n="emptyDescription">Tente buscar por outro nome ou categoria.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about">
+    <div class="footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-mark" aria-hidden="true"><span>U</span></span>
+          <span>Utility<span>Hub</span></span>
+        </a>
+        <p data-i18n="footerDescription">Ferramentas simples e gratuitas para o seu dia a dia.</p>
+      </div>
+      <div>
+        <h3 data-i18n="footerTools">Ferramentas</h3>
+        <a href="#tools" data-i18n="footerAllTools">Todas as ferramentas</a>
+      </div>
+      <div>
+        <h3 data-i18n="footerAbout">Sobre</h3>
+        <a href="privacy/" data-i18n="footerPrivacy">Privacidade</a>
+        <a href="terms/" data-i18n="footerTerms">Termos de uso</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> UtilityHub</span>
+      <span data-i18n="footerRights">Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <dialog class="tool-dialog" id="toolDialog">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <h2 id="dialogTitle"></h2>
+        </div>
+        <button class="icon-button" id="closeDialog" type="button" aria-label="Fechar">×</button>
+      </header>
+      <p class="dialog-description" id="dialogDescription"></p>
+      <div class="tool-workspace" id="toolWorkspace"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=8"></script>
+</body>
+</html>
